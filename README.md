@@ -278,8 +278,8 @@ a sandbox a channel of its own (a second channel needs Pro):
     yard sandbox create preview
     yard sandbox channel Preview --sandbox preview
     yard releases publish <tag> --channel Preview
-    yard service open --sandbox preview              team-only URL
-    yard channels deploy <tag> --channel Production  go live
+    yard service open --sandbox preview                   team-only URL
+    yard channels set-current <tag> --channel Production  go live
 
 A sandbox has its own database and its own documents.
 
