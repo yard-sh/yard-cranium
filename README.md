@@ -114,7 +114,7 @@ all the text, which any member can already do.
 - strips any client-sent `X-Cranium-*` headers,
 - stamps trusted ones, and forwards the upgrade to the document's room.
 
-The room trusts `X-Cranium-*` the way it trusts `X-Yard-*`. The edge honors
+The room trusts `X-Cranium-*` the way it trusts `Yard-*`. The edge honors
 the session only for requests from the project's own pages, so a socket
 opened from any other site arrives signed out and is turned away. A refused
 upgrade reaches the browser with no reason attached, so before reconnecting
@@ -198,7 +198,7 @@ at `http://localhost:9875/cranium/app/`. The migration is applied to a local
 database, and document rooms are stored under `.yard/dev/rooms/`.
 
 There is no sign-up screen and no login code in this repo: Yard Auth signs
-people in and hands the service trusted `X-Yard-*` headers. Locally, a
+people in and hands the service trusted `Yard-*` headers. Locally, a
 **persona** stands in for it, and each persona is a different person:
 
 | Persona     | Who they are                  |

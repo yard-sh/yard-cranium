@@ -3,9 +3,9 @@
 // No ports, no listen(): Yard runs this as a fetch handler. Requests arrive
 // with the app path rooted at "/" and, for signed-in visitors, trusted
 // identity headers the edge verified:
-//   X-Yard-User-Id, X-Yard-Email, X-Yard-Entitlement, X-Yard-Tier,
-//   X-Yard-Tier-Key, X-Yard-Sandbox
-// Clients can never spoof these: the edge strips inbound X-Yard-* first, and
+//   Yard-User-Id, Yard-Email, Yard-Entitlement, Yard-Tier-Name,
+//   Yard-Tier-Key, Yard-Sandbox
+// Clients can never spoof these: the edge strips inbound Yard-* first, and
 // `yard dev` stamps the same headers locally from the persona you pick.
 //
 // Two things live in this file. The default export is the fetch handler:
@@ -82,7 +82,7 @@ export default {
           method: request.method,
           path: redactPath(url.pathname),
           status: response.status,
-          user: shortId(request.headers.get("X-Yard-User-Id")),
+          user: shortId(request.headers.get("Yard-User-Id")),
           ms: Date.now() - started,
         });
         return response;
@@ -104,7 +104,7 @@ export default {
 
 async function handleAPI(request, env, url) {
   // The access gate normally guarantees the header; this is the backstop.
-  const user = request.headers.get("X-Yard-User-Id");
+  const user = request.headers.get("Yard-User-Id");
   const method = request.method;
   if (!user) {
     log("auth.rejected", { method, path: redactPath(url.pathname) });
@@ -188,7 +188,7 @@ async function handleAPI(request, env, url) {
 // email and the app lets people change it. ON CONFLICT leaves name alone, so
 // a rename survives every later request.
 async function ensureUser(env, headers, user) {
-  const email = headers.get("X-Yard-Email") || "";
+  const email = headers.get("Yard-Email") || "";
   const row = await env.DB.prepare(
     "INSERT INTO users (id, name, email, seen_at) VALUES (?1, ?2, ?3, ?4)" +
       " ON CONFLICT(id) DO UPDATE SET email = excluded.email, seen_at = excluded.seen_at" +
@@ -629,7 +629,7 @@ async function deleteDoc(env, access) {
 // pages, so another site can't open one as a signed-in visitor.
 //
 // The X-Cranium-* headers are set here, after stripping anything a client
-// sent, so the room can trust them the way it trusts X-Yard-*.
+// sent, so the room can trust them the way it trusts Yard-*.
 async function connectDoc(request, env, me, access) {
   const { doc, user } = access;
   if (request.headers.get("Upgrade") !== "websocket") {
@@ -757,7 +757,7 @@ export class Doc {
 
   async join(request) {
     const h = request.headers;
-    const userId = h.get("X-Yard-User-Id") || "";
+    const userId = h.get("Yard-User-Id") || "";
     if (!userId) return new Response("sign in", { status: 401 });
     const docId = h.get("X-Cranium-Doc") || "";
     const name = oneLine(safeDecode(h.get("X-Cranium-Name")), MAX_NAME) || "Someone";
