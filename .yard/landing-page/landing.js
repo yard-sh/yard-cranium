@@ -2,7 +2,7 @@
 //
 // Who is looking comes from Yard Auth, never from code in this repo. One
 // session covers the page and every service of the project:
-//   app/__yard/auth/me                always 200: { authenticated, user_id, email, ... }
+//   app/__yard/auth/me                always 200: { authenticated, id, email, ... }
 //   __yard/auth/logout?return=/       ends the Cranium session, not the Yard
 //                                     account, and comes back to this page
 // Signing in needs no endpoint of its own: the app is access=authenticated,
@@ -82,7 +82,7 @@
     // The app's own profile holds the name people see on their cursor.
     var profile = await getJSON("api/me");
     return {
-      id: session.user_id || "",
+      id: session.id || "",
       name: (profile && profile.name) || (session.email ? session.email.split("@")[0] : "") || "you",
       email: session.email || "",
       entitlement: session.entitlement || "none",
