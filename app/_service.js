@@ -1221,7 +1221,7 @@ function changed(result) {
 
 /* --------------------------------------------------------------- logging */
 //
-// Read these back with `yard service logs` (add --since 2h). Every line
+// Read these back with `yard service logs` (add --window 2h). Every line
 // starts with [cranium] and is one event, so it greps cleanly:
 //   yard service logs | grep 'compact.'
 //

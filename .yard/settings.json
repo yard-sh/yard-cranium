@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "project_slug": "cranium",
   "ignore_files": [],
   "services": [
@@ -28,7 +28,7 @@
         "key": "free",
         "name": "Free",
         "price_cents": 0,
-        "is_default": true,
+        "default": true,
         "pricing_model": "one_time",
         "description": "Every feature, free for good",
         "features": [

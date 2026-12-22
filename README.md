@@ -221,8 +221,8 @@ and `--reset-rooms` deletes every stored document.
 
 ## Logging
 
-    yard service logs --since 2h
-    yard service logs --since 2h | grep 'compact.'
+    yard service logs --window 2h
+    yard service logs --window 2h | grep 'compact.'
 
 Every line starts with `[cranium]` and is one event:
 

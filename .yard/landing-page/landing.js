@@ -2,7 +2,7 @@
 //
 // Who is looking comes from Yard Auth, never from code in this repo. One
 // session covers the page and every service of the project:
-//   app/__yard/auth/me                always 200: { authenticated, id, email, ... }
+//   app/__yard/auth/me                always 200: { signed_in, id, email, ... }
 //   __yard/auth/logout?return=/       ends the Cranium session, not the Yard
 //                                     account, and comes back to this page
 // Signing in needs no endpoint of its own: the app is access=authenticated,
@@ -77,7 +77,7 @@
     var results = await Promise.all([getJSON("__yard/auth/me"), ownership()]);
     var session = results[0];
     var yardUser = results[1] && results[1].signed_in ? results[1].user : null;
-    if (!session || !session.authenticated) return null;
+    if (!session || !session.signed_in) return null;
 
     // The app's own profile holds the name people see on their cursor.
     var profile = await getJSON("api/me");
@@ -165,7 +165,7 @@
   // without project data).
   function fillPricing() {
     var project = window.yard && window.yard.project;
-    var tier = project && project.tiers && (project.tiers.find(function (t) { return t.is_default; }) || project.tiers[0]);
+    var tier = project && project.tiers && (project.tiers.find(function (t) { return t.default; }) || project.tiers[0]);
     if (!tier) return false;
     document.getElementById("planName").textContent = tier.name;
     document.getElementById("planPrice").textContent =
